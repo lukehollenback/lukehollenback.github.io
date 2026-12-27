@@ -192,8 +192,8 @@ line or two, longer when there is a story worth telling), then screenshots. Seco
   redirect (W11), sitemap entry, and `/llms-full.txt` text all stay, because those URLs are already
   in search engines. Unlisting is preferred over deleting for that reason.
 - **W13.** The last row of the projects index links to the GitHub profile, for everything not listed.
-  It sits on the entry grid and hovers like an entry, with 'Ongoing' in its date column. It is not
-  an entry: the tag filter never hides it and the count below it never includes it.
+  It sits on the entry grid and hovers like an entry, with 'Ongoing' in its date column and the
+  title 'Everything else...'. It is not an entry: the tag filter never hides it and the count below it never includes it.
 - **W7.** With no entries an index renders the heading, intro, and '0 pieces' / '0 projects'; no
   chips.
 - **W8.** The fabricated prototype articles are not shipped.

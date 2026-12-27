@@ -257,6 +257,7 @@ describe('writing', () => {
   test('the projects index ends in a GitHub row that is not counted as an entry (W13)', () => {
     const row = page('projects').querySelector('[data-more-projects]');
     expect(row?.getAttribute('href')).toBe('https://github.com/lukehollenback');
+    expect(row?.querySelector('h2')?.text.trim()).toBe('Everything else...');
     expect(row?.hasAttribute('data-entry')).toBe(false);
     expect(page('projects').querySelector('[data-entry-count]')?.text.trim()).toBe('1 project');
     expect(page('writing').querySelector('[data-more-projects]')).toBeNull();
