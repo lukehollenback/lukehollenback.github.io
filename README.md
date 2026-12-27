@@ -31,6 +31,7 @@ tags: [engineering, platforms]
 sourceUrl: https://example.com/original   # optional → source card (see below)
 sourceName: Example Blog                  # optional → defaults to the host of sourceUrl
 draft: true                               # optional → visible in dev, never built
+unlisted: true                            # optional → page stays live, but the index skips it
 ---
 ```
 
@@ -53,8 +54,11 @@ the entry is in:
 ### Projects
 
 Keep every project the same shape: one-line `summary`, `sourceUrl` + `sourceName` for its primary
-home, an optional short body that does not repeat the summary, screenshots, then any secondary
-links on a closing line. A body is optional.
+home, an optional body that does not repeat the summary, screenshots, then any secondary links on a
+closing line.
+
+The index is a selection. To retire a project, set `unlisted: true` instead of deleting it, so its
+URL keeps working. The index closes with a link to GitHub for everything else.
 
 Projects used to live under `/writing/`. Those URLs redirect to `/projects/`; the redirects are
 generated from the project file names, so nothing needs maintaining.

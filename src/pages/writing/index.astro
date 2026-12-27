@@ -1,11 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EntryIndex from '../../components/EntryIndex.astro';
-import { getPublishedEntries } from '../../lib/entries';
+import { getListedEntries } from '../../lib/entries';
 import { breadcrumbNode, entryListNode } from '../../lib/structured-data';
 import { entryPath } from '../../lib/writing';
 
-const articles = await getPublishedEntries('writing');
+const articles = await getListedEntries('writing');
 const entryList = entryListNode(articles.map(({ id, data }) => ({ title: data.title, path: entryPath('writing', id) })));
 ---
 

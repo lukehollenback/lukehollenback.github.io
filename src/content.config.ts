@@ -11,6 +11,8 @@ const entrySchema = z.object({
   sourceUrl: z.url().optional(),
   sourceName: z.string().optional(),
   draft: z.boolean().default(false),
+  // Keeps the page but leaves it off its index (spec W12).
+  unlisted: z.boolean().default(false),
 });
 
 /** Articles and projects share a pipeline; the folder an entry lives in is what makes it one or the other. */

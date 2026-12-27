@@ -5,6 +5,7 @@ summary: "A Twitter bot turned game development community that actively and auto
 tags: [games]
 sourceUrl: "https://twitter.com/indiedevtracker"
 sourceName: "Twitter"
+unlisted: true
 ---
 
 Initially a Twitter bot written in Python (using [Birdcall](/projects/birdcall)) that retweets quality content (especially screenshots), runs community threads, and more.

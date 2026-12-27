@@ -5,6 +5,7 @@ summary: "A Google Firebase SDK written in GDScript for projects created using G
 tags: [games]
 sourceUrl: "https://github.com/GodotNuts/GodotFirebase"
 sourceName: "GitHub"
+unlisted: true
 ---
 
 Open source contributor.

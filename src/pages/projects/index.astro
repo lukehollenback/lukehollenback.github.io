@@ -1,23 +1,23 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EntryIndex from '../../components/EntryIndex.astro';
-import { getPublishedEntries } from '../../lib/entries';
+import { getListedEntries } from '../../lib/entries';
 import { breadcrumbNode, entryListNode } from '../../lib/structured-data';
 import { entryPath } from '../../lib/writing';
 
-const projects = await getPublishedEntries('projects');
+const projects = await getListedEntries('projects');
 const entryList = entryListNode(projects.map(({ id, data }) => ({ title: data.title, path: entryPath('projects', id) })));
 ---
 
 <BaseLayout
   title="Projects: Apps, Games & Open Source Tools — Luke Hollenback"
   structuredData={[entryList, breadcrumbNode([{ name: 'Projects', path: '/projects' }])]}
-  description="Personal projects by Luke Hollenback: an iOS vocabulary app, games built in Godot, and open source tools in Go, Python, and C."
+  description="Personal projects by Luke Hollenback: an iOS vocabulary app, an image proxy in Rust, and games, with more on GitHub."
 >
   <main id="main" class="page">
     <div class="page-inner">
       <h1 class="page-title">Things I built to see if I could.</h1>
-      <p class="page-intro">Side projects, games, and tools, most of them open source. Newest first.</p>
+      <p class="page-intro">The side projects I'd show you first, newest at the top.</p>
       <EntryIndex kind="projects" entries={projects} />
     </div>
   </main>

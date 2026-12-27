@@ -108,7 +108,7 @@ agents. Everything here is generated at build time from the same data the pages 
   `worksFor`, `alumniOf`, `knowsAbout`, `address`, and `sameAs`.
 - **D2.** Page-specific nodes: `/bio` adds `ProfilePage` (`mainEntity` → person); `/services` adds
   one `Service` per service (`provider` → person); `/writing` and `/projects` each add an
-  `ItemList` of their entries;
+  `ItemList` of the entries they list (W12);
   an article adds `BlogPosting` and a project adds `CreativeWork`, both with `author` → person
   and, when `sourceUrl` is set, `isBasedOn` (article) or `sameAs` (project). Every page except
   home adds a `BreadcrumbList`.
@@ -117,7 +117,7 @@ agents. Everything here is generated at build time from the same data the pages 
   `robots=index, follow, max-image-preview:large, max-snippet:-1`. `/404` is `noindex`.
   The image is rendered from `scripts/og-image.html` by `scripts/generate-og-image.mjs`.
 - **D4.** `/llms.txt` follows the llmstxt.org shape: H1 name, blockquote summary, then link
-  sections for pages, articles, and projects. Article and project links point at Markdown.
+  sections for pages, articles, and listed projects (W12). Article and project links point at Markdown.
 - **D5.** `/llms-full.txt` is the whole site as plain Markdown: bio, résumé, patent filings,
   services, and every published entry in full.
 - **D6.** Every published entry is also served as Markdown at `/writing/:slug.md`, and its HTML
@@ -152,7 +152,8 @@ Files are named `yyyy-mm-dd-slug.md` so they sort by date in Obsidian and file m
 prefix is not part of the URL: `2020-08-17-goose.md` is served at `/projects/goose`.
 
 Front-matter: `title` (required), `date` (required), `summary` (required), `tags` (list,
-default empty), `sourceUrl` (optional URL), `sourceName` (optional), `draft` (optional).
+default empty), `sourceUrl` (optional URL), `sourceName` (optional), `draft` (optional), `unlisted`
+(optional, see W12).
 
 Images live in the collection's `assets/` folder and are referenced relatively
 (`./assets/name.png`), which resolves in both Obsidian and the build. The build emits optimized
@@ -163,8 +164,8 @@ The folder an entry lives in is the only thing that makes it a project. It decid
 whether `sourceUrl` moves the canonical URL (S5). There is no tag or field to keep in sync.
 
 Every project has the same shape: a one-line `summary`, a `sourceUrl` for its primary home (shown
-in the same source card as a cross-post), an optional short body that never repeats the summary,
-then screenshots. Secondary links (a second repo, an App Store page) close the body on one line.
+in the same source card as a cross-post), an optional body that never repeats the summary (usually a
+line or two, longer when there is a story worth telling), then screenshots. Secondary links (a second repo, an App Store page) close the body on one line.
 
 - **W1.** Invalid or missing required front-matter fails the build.
 - **W2.** Each index lists its entries newest first with date ('Aug 2026'), title, summary, tags.
@@ -186,6 +187,13 @@ then screenshots. Secondary links (a second repo, an App Store page) close the b
 - **W11.** Projects lived at `/writing/:slug` until 2026-09-29 and those URLs were submitted to
   search engines, so every project slug keeps a page at `/writing/:slug` that redirects (meta
   refresh) to `/projects/:slug`. Redirect pages are not in the sitemap.
+- **W12.** The projects index is a selection, not an archive. `unlisted: true` leaves an entry out of
+  its index, its tag chips and count, the `ItemList`, and `/llms.txt`. Its page, Markdown copy, old
+  redirect (W11), sitemap entry, and `/llms-full.txt` text all stay, because those URLs are already
+  in search engines. Unlisting is preferred over deleting for that reason.
+- **W13.** The last row of the projects index links to the GitHub profile, for everything not listed.
+  It sits on the entry grid and hovers like an entry, with 'Ongoing' in its date column. It is not
+  an entry: the tag filter never hides it and the count below it never includes it.
 - **W7.** With no entries an index renders the heading, intro, and '0 pieces' / '0 projects'; no
   chips.
 - **W8.** The fabricated prototype articles are not shipped.

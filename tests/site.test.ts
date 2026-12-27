@@ -10,9 +10,9 @@ const siteDir = join(projectRoot, '.test-dist/with-articles');
 const emptySiteDir = join(projectRoot, '.test-dist/no-articles');
 
 const STATIC_PAGES = ['index', 'bio', 'services', 'writing', 'projects', 'contact', '404'];
-const ENTRY_PAGES = ['writing/cross-posted-piece', 'writing/original-piece', 'projects/fixture-project'];
+const ENTRY_PAGES = ['writing/cross-posted-piece', 'writing/original-piece', 'projects/fixture-project', 'projects/retired-project'];
 /** Old project URLs that redirect to /projects (W11). */
-const REDIRECT_PAGES = ['writing/fixture-project'];
+const REDIRECT_PAGES = ['writing/fixture-project', 'writing/retired-project'];
 const ALL_PAGES = [...STATIC_PAGES, ...ENTRY_PAGES];
 
 function page(name: string, dir = siteDir): HTMLElement {
@@ -238,6 +238,28 @@ describe('writing', () => {
     expect(doc.querySelectorAll('button.chip').map((chip) => chip.text.trim())).toEqual(['∞', 'games']);
     expect(doc.querySelector('button.chip')?.getAttribute('aria-label')).toBe('All projects');
     expect(doc.querySelector('[data-entry-count]')?.text.trim()).toBe('1 project');
+  });
+
+  test('an unlisted project keeps its page but is left off the index, its chips, and its count (W12)', () => {
+    const doc = page('projects');
+    expect(existsSync(join(siteDir, 'projects/retired-project.html'))).toBe(true);
+    expect(doc.querySelectorAll('[data-entry]').map((entry) => entry.getAttribute('href'))).toEqual(['/projects/fixture-project']);
+    expect(doc.querySelectorAll('button.chip').map((chip) => chip.text.trim())).not.toContain('retired');
+    expect(JSON.stringify(jsonLdNode(doc, 'ItemList'))).not.toContain('retired-project');
+  });
+
+  test('an unlisted project is left out of llms.txt but kept in the sitemap and llms-full.txt (W12)', () => {
+    expect(siteFile('llms.txt')).not.toContain('retired-project');
+    expect(siteFile('sitemap-0.xml')).toContain('https://lukehollenback.me/projects/retired-project');
+    expect(siteFile('llms-full.txt')).toContain('A retired fixture project');
+  });
+
+  test('the projects index ends in a GitHub row that is not counted as an entry (W13)', () => {
+    const row = page('projects').querySelector('[data-more-projects]');
+    expect(row?.getAttribute('href')).toBe('https://github.com/lukehollenback');
+    expect(row?.hasAttribute('data-entry')).toBe(false);
+    expect(page('projects').querySelector('[data-entry-count]')?.text.trim()).toBe('1 project');
+    expect(page('writing').querySelector('[data-more-projects]')).toBeNull();
   });
 
   test('an old project URL redirects to its new home and stays out of the sitemap (W11)', () => {

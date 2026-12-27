@@ -1,4 +1,5 @@
 ---
+import { SITE } from '../data/site';
 import type { Entry } from '../lib/entries';
 import { ENTRY_KINDS, collectTags, countLabel, entryPath, formatMonthYear, sourceNameFor, type EntryKind } from '../lib/writing';
 
@@ -42,6 +43,20 @@ const tags = collectTags(entries.map((entry) => entry.data.tags));
       </div>
     </a>
   ))
+}
+{
+  kind === 'projects' && (
+    <a class="entry hairline-top" href={SITE.github} target="_blank" rel="noopener" data-more-projects>
+      <span class="entry-date">Ongoing</span>
+      <div class="entry-body">
+        <h2>Everything else</h2>
+        <p class="entry-summary">Older games, bots, trading experiments, and whatever I'm tinkering with this week.</p>
+        <div class="entry-tags">
+          <span class="entry-source">↗ GitHub</span>
+        </div>
+      </div>
+    </a>
+  )
 }
 <div class="count hairline-top" data-entry-count data-noun={noun} aria-live="polite">{countLabel(entries.length, noun)}</div>
 
