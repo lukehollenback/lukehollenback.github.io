@@ -7,7 +7,7 @@ sourceUrl: "https://twitter.com/indiedevtracker"
 sourceName: "Twitter"
 unlisted: true
 links:
-  - label: "Join the community"
+  - label: "Join the Community"
     name: "Discord"
     url: "https://t.co/IpnHaxUfEv"
 ---

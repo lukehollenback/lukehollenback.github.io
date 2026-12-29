@@ -31,7 +31,7 @@ tags: [engineering, platforms]
 sourceUrl: https://example.com/original   # optional → source card (see below)
 sourceName: Example Blog                  # optional → defaults to the host of sourceUrl
 links:                                    # optional → more cards beside the source card
-  - label: Source code
+  - label: Source Code
     name: GitHub
     url: https://github.com/you/thing
 draft: true                               # optional → visible in dev, never built
@@ -50,7 +50,7 @@ the entry is in:
 
 | | `content/writing/` | `content/projects/` |
 |---|---|---|
-| Card label | First published at | Project home |
+| Card label | First Published At | Project Home |
 | Meaning | The same text first ran somewhere else. | The thing itself lives somewhere else. |
 | Canonical URL | Points to `sourceUrl`, so the original keeps the search credit. | Stays on this site. A repo or store page is not another copy of the entry. |
 | Meta line | `Sep 2026 · 5 min read` | `Sep 2026` |

@@ -40,8 +40,8 @@ describe('writing helpers', () => {
   });
 
   test('source card is labelled by the kind of entry (W4)', () => {
-    expect(sourceLabelFor('writing')).toBe('First published at');
-    expect(sourceLabelFor('projects')).toBe('Project home');
+    expect(sourceLabelFor('writing')).toBe('First Published At');
+    expect(sourceLabelFor('projects')).toBe('Project Home');
   });
 
   test('only an article hands its canonical URL to its source (S5)', () => {

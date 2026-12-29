@@ -6,7 +6,7 @@ tags: [games]
 sourceUrl: https://github.com/example/fixture-project
 sourceName: GitHub
 links:
-  - label: Get the app
+  - label: Get the App
     name: Fixture Store
     url: https://apps.example.com/fixture
 ---

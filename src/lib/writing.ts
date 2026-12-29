@@ -33,8 +33,8 @@ export type EntryKind = 'writing' | 'projects';
 
 /** Everything that differs between the two collections, in one place. */
 export const ENTRY_KINDS = {
-  writing: { path: '/writing', label: 'Writing', allLabel: 'All writing', noun: 'piece', sourceLabel: 'First published at' },
-  projects: { path: '/projects', label: 'Projects', allLabel: 'All projects', noun: 'project', sourceLabel: 'Project home' },
+  writing: { path: '/writing', label: 'Writing', allLabel: 'All writing', noun: 'piece', sourceLabel: 'First Published At' },
+  projects: { path: '/projects', label: 'Projects', allLabel: 'All projects', noun: 'project', sourceLabel: 'Project Home' },
 } as const;
 
 export function entryPath(kind: EntryKind, slug: string): string {

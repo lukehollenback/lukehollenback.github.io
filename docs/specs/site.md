@@ -166,14 +166,15 @@ whether `sourceUrl` moves the canonical URL (S5). There is no tag or field to ke
 Every project has the same shape: a one-line `summary`, a `sourceUrl` for its primary home (shown
 in the same source card as a cross-post), an optional body that never repeats the summary (usually a
 line or two, longer when there is a story worth telling), then screenshots. Secondary links (a second repo, an App Store page) go in `links`, not the body.
+Card labels are in Title Case.
 
 - **W1.** Invalid or missing required front-matter fails the build.
 - **W2.** Each index lists its entries newest first with date ('Aug 2026'), title, summary, tags.
 - **W3.** Read time is computed from the body at 230 words per minute, minimum 1 → 'Aug 2026 ·
   7 min read'. Projects show the date only; a read time on a two-line entry is noise.
 - **W4.** `sourceUrl` gives an entry a source: the index shows '↗ {sourceName}' and the entry shows
-  the source card linking to `sourceUrl`. The card is labelled 'First published at' for an
-  article and 'Project home' for a project. `sourceName` defaults to the URL's host without `www.`.
+  the source card linking to `sourceUrl`. The card is labelled 'First Published At' for an
+  article and 'Project Home' for a project. `sourceName` defaults to the URL's host without `www.`.
 - **W5.** Tag chips are the union of that index's tags in first-seen order, preceded by '∞'
   ('All writing' / 'All projects'). Chips are buttons with `aria-pressed`; selecting one hides
   non-matching entries and updates the 'N piece(s)' / 'N project(s)' count. Without JavaScript all

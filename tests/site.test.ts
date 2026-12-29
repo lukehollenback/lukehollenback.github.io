@@ -206,7 +206,7 @@ describe('writing', () => {
     const card = page('writing/cross-posted-piece').querySelector('.source-card');
     expect(indexEntry?.text).toContain('↗ example.com');
     expect(card?.getAttribute('href')).toBe('https://www.example.com/original-piece');
-    expect(card?.text).toContain('First published at');
+    expect(card?.text).toContain('First Published At');
   });
 
   test('a project uses the same source card, labelled as its home (W4)', () => {
@@ -214,8 +214,8 @@ describe('writing', () => {
     const card = page('projects/fixture-project').querySelector('.source-card');
     expect(indexEntry?.text).toContain('↗ GitHub');
     expect(card?.getAttribute('href')).toBe('https://github.com/example/fixture-project');
-    expect(card?.text).toContain('Project home');
-    expect(card?.text).not.toContain('First published at');
+    expect(card?.text).toContain('Project Home');
+    expect(card?.text).not.toContain('First Published At');
   });
 
   test('a project shows its date without a read time (W3)', () => {
@@ -276,9 +276,9 @@ describe('writing', () => {
   test('extra links are cards after the source card, and are in the Markdown copy (W15)', () => {
     const cards = page('projects/fixture-project').querySelectorAll('.source-card');
     expect(cards.map((card) => card.getAttribute('href'))).toEqual(['https://github.com/example/fixture-project', 'https://apps.example.com/fixture']);
-    expect(cards[1].text).toContain('Get the app');
+    expect(cards[1].text).toContain('Get the App');
     expect(cards[1].text).toContain('Fixture Store');
-    expect(siteFile('projects/fixture-project.md')).toContain('Get the app: [Fixture Store](https://apps.example.com/fixture)');
+    expect(siteFile('projects/fixture-project.md')).toContain('Get the App: [Fixture Store](https://apps.example.com/fixture)');
   });
 
   test('an old project URL redirects to its new home and stays out of the sitemap (W11)', () => {
@@ -469,7 +469,7 @@ describe('discovery', () => {
     expect(llms).toContain('## Pages');
     expect(llms).toContain('[An original fixture piece](https://lukehollenback.me/writing/original-piece.md)');
     expect(llms).toContain('[A fixture project](https://lukehollenback.me/projects/fixture-project.md)');
-    expect(siteFile('projects/fixture-project.md')).toContain('Project home: https://github.com/example/fixture-project');
+    expect(siteFile('projects/fixture-project.md')).toContain('Project Home: https://github.com/example/fixture-project');
     expect(llms).not.toContain('unfinished');
   });
 
@@ -485,7 +485,7 @@ describe('discovery', () => {
     const markdown = siteFile('writing/cross-posted-piece.md');
     const alternate = page('writing/cross-posted-piece').querySelector('link[rel="alternate"][type="text/markdown"]');
     expect(markdown.startsWith('# A cross-posted fixture piece\n')).toBe(true);
-    expect(markdown).toContain('First published at: https://www.example.com/original-piece');
+    expect(markdown).toContain('First Published At: https://www.example.com/original-piece');
     expect(markdown).toContain('## A section heading');
     expect(alternate?.getAttribute('href')).toBe('/writing/cross-posted-piece.md');
   });
