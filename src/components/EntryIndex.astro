@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { SITE } from '../data/site';
 import type { Entry } from '../lib/entries';
 import { ENTRY_KINDS, collectTags, countLabel, entryPath, formatMonthYear, sourceNameFor, type EntryKind } from '../lib/writing';
@@ -34,12 +35,21 @@ const tags = collectTags(entries.map((entry) => entry.data.tags));
         {formatMonthYear(data.date)}
       </time>
       <div class="entry-body">
-        <h2>{data.title}</h2>
-        <p class="entry-summary">{data.summary}</p>
-        <div class="entry-tags">
-          {data.tags.map((tag) => <span class="chip">{tag}</span>)}
-          {data.sourceUrl && <span class="entry-source">↗ {sourceNameFor(data.sourceUrl, data.sourceName)}</span>}
+        <div class="entry-text">
+          <h2>{data.title}</h2>
+          <p class="entry-summary">{data.summary}</p>
+          <div class="entry-tags">
+            {data.tags.map((tag) => <span class="chip">{tag}</span>)}
+            {data.sourceUrl && <span class="entry-source">↗ {sourceNameFor(data.sourceUrl, data.sourceName)}</span>}
+          </div>
         </div>
+        {kind === 'projects' && data.thumbnails.length > 0 && (
+          <div class="entry-thumbnails">
+            {data.thumbnails.map((thumbnail) => (
+              <Image class="entry-thumbnail" src={thumbnail} alt="" width={128} height={80} fit="cover" densities={[1, 2, 3]} />
+            ))}
+          </div>
+        )}
       </div>
     </a>
   ))
@@ -49,10 +59,12 @@ const tags = collectTags(entries.map((entry) => entry.data.tags));
     <a class="entry hairline-top" href={SITE.github} target="_blank" rel="noopener" data-more-projects>
       <span class="entry-date">Ongoing</span>
       <div class="entry-body">
-        <h2>Everything else...</h2>
-        <p class="entry-summary">Older games, bots, trading experiments, and whatever I'm tinkering with this week.</p>
-        <div class="entry-tags">
-          <span class="entry-source">↗ GitHub</span>
+        <div class="entry-text">
+          <h2>Everything else...</h2>
+          <p class="entry-summary">Older games, bots, trading experiments, and whatever I'm tinkering with this week.</p>
+          <div class="entry-tags">
+            <span class="entry-source">↗ GitHub</span>
+          </div>
         </div>
       </div>
     </a>
@@ -100,6 +112,15 @@ const tags = collectTags(entries.map((entry) => entry.data.tags));
   }
 
   .entry-body {
+    display: flex;
+    flex: 1 1 18em;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px clamp(14px, 3vw, 40px);
+    min-width: 0;
+  }
+
+  .entry-text {
     flex: 1 1 18em;
     min-width: 0;
   }
@@ -131,6 +152,17 @@ const tags = collectTags(entries.map((entry) => entry.data.tags));
     font-size: 11.5px;
     letter-spacing: 0.01em;
     color: var(--link);
+  }
+
+  .entry-thumbnails {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 10px;
+  }
+
+  .entry-thumbnail {
+    display: block;
+    border-radius: 8px;
   }
 
   .count {

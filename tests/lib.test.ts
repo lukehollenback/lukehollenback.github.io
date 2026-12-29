@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { nextTheme, parseStoredTheme } from '../src/lib/theme';
 import { articleSlugFromFile } from '../src/lib/article-files';
 import { bioParagraphText } from '../src/data/bio';
-import { canonicalSourceFor, collectTags, countLabel, formatMonthYear, readTimeMinutes, sourceLabelFor, sourceNameFor, standaloneMarkdown } from '../src/lib/writing';
+import { bodyImagePaths, canonicalSourceFor, collectTags, countLabel, formatMonthYear, readTimeMinutes, sourceLabelFor, sourceNameFor, standaloneMarkdown } from '../src/lib/writing';
 
 describe('theme', () => {
   test('accepts only light or dark as a stored theme (T3)', () => {
@@ -47,6 +47,11 @@ describe('writing helpers', () => {
   test('only an article hands its canonical URL to its source (S5)', () => {
     expect(canonicalSourceFor('writing', 'https://example.com/x')).toBe('https://example.com/x');
     expect(canonicalSourceFor('projects', 'https://example.com/x')).toBeUndefined();
+  });
+
+  test('body images are the ones in the entry folder, in order (W14)', () => {
+    const body = '![One](./assets/1.png)\n\n[link](./assets/no.png) ![Remote](https://example.com/x.png)\n\n![Two](./assets/2.gif)';
+    expect(bodyImagePaths(body)).toEqual(['./assets/1.png', './assets/2.gif']);
   });
 
   test('tags are unique and keep first-seen order (W5)', () => {

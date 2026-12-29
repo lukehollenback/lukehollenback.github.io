@@ -6,10 +6,12 @@ tags: [games]
 sourceUrl: "https://twitter.com/indiedevtracker"
 sourceName: "Twitter"
 unlisted: true
+links:
+  - label: "Join the community"
+    name: "Discord"
+    url: "https://t.co/IpnHaxUfEv"
 ---
 
 Initially a Twitter bot written in Python (using [Birdcall](/projects/birdcall)) that retweets quality content (especially screenshots), runs community threads, and more.
 
 Naturally, Indie Dev Tracker evolved into a thriving game development community and moved to Discord. The bot itself now spans both platforms, creating content and engaging with the community while leveraging the generative power of artificial intelligence.
-
-[Join the Discord](https://t.co/IpnHaxUfEv)

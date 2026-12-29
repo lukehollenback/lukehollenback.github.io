@@ -20,6 +20,11 @@ export function standaloneMarkdown(markdownBody: string): string {
   return markdownBody.replace(/!\[([^\]]*)\]\([^)]*\)/g, '[Image: $1]').trim();
 }
 
+/** Paths of the images a body embeds from its own folder, in order. */
+export function bodyImagePaths(markdownBody: string): string[] {
+  return [...markdownBody.matchAll(/!\[[^\]]*\]\((\.\/[^)\s]+)\)/g)].map((match) => match[1]);
+}
+
 export function sourceNameFor(sourceUrl: string, sourceName?: string): string {
   return sourceName ?? new URL(sourceUrl).hostname.replace(/^www\./, '');
 }

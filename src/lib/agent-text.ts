@@ -19,6 +19,8 @@ export function entryMarkdown(kind: EntryKind, entry: Entry, headingLevel = 1): 
   if (data.tags.length > 0) facts.push(`Tags: ${data.tags.join(', ')}`);
   if (data.sourceUrl) facts.push(`${sourceLabelFor(kind)}: ${data.sourceUrl}`);
 
+  for (const link of data.links) facts.push(`${link.label}: [${link.name}](${link.url})`);
+
   const sections = [`${'#'.repeat(headingLevel)} ${data.title}`, `> ${data.summary}`, facts.join('  \n')];
   const body = standaloneMarkdown(entry.body ?? '');
   if (body) sections.push(headingLevel === 1 ? body : demoteHeadings(body, headingLevel));

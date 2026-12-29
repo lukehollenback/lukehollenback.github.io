@@ -152,8 +152,8 @@ Files are named `yyyy-mm-dd-slug.md` so they sort by date in Obsidian and file m
 prefix is not part of the URL: `2020-08-17-goose.md` is served at `/projects/goose`.
 
 Front-matter: `title` (required), `date` (required), `summary` (required), `tags` (list,
-default empty), `sourceUrl` (optional URL), `sourceName` (optional), `draft` (optional), `unlisted`
-(optional, see W12).
+default empty), `sourceUrl` (optional URL), `sourceName` (optional), `links` (optional
+list of `label`, `name`, `url`, see W15), `draft` (optional), `unlisted` (optional, see W12).
 
 Images live in the collection's `assets/` folder and are referenced relatively
 (`./assets/name.png`), which resolves in both Obsidian and the build. The build emits optimized
@@ -165,7 +165,7 @@ whether `sourceUrl` moves the canonical URL (S5). There is no tag or field to ke
 
 Every project has the same shape: a one-line `summary`, a `sourceUrl` for its primary home (shown
 in the same source card as a cross-post), an optional body that never repeats the summary (usually a
-line or two, longer when there is a story worth telling), then screenshots. Secondary links (a second repo, an App Store page) close the body on one line.
+line or two, longer when there is a story worth telling), then screenshots. Secondary links (a second repo, an App Store page) go in `links`, not the body.
 
 - **W1.** Invalid or missing required front-matter fails the build.
 - **W2.** Each index lists its entries newest first with date ('Aug 2026'), title, summary, tags.
@@ -194,6 +194,13 @@ line or two, longer when there is a story worth telling), then screenshots. Seco
 - **W13.** The last row of the projects index links to the GitHub profile, for everything not listed.
   It sits on the entry grid and hovers like an entry, with 'Ongoing' in its date column and the
   title 'Everything else...'. It is not an entry: the tag filter never hides it and the count below it never includes it.
+- **W14.** A project row shows thumbnails of the first two images in the entry's body, cropped to one
+  size. They sit at the right of the row, or under the text where they don't fit. They are taken from
+  the body, so there is no field to maintain. They carry an empty `alt`, because the row is one link and
+  its text already names the project. Articles show none.
+- **W15.** Each item in `links` adds a card beside the source card, in order, with its own label. Cards
+  share a row and wrap when they don't fit. The index row still names only the source, and the Markdown
+  copy lists every link.
 - **W7.** With no entries an index renders the heading, intro, and '0 pieces' / '0 projects'; no
   chips.
 - **W8.** The fabricated prototype articles are not shipped.

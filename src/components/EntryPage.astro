@@ -27,6 +27,12 @@ const { Content } = await render(entry);
 const project = kind === 'projects';
 const publishedLabel = formatMonthYear(data.date);
 const metaLine = project ? publishedLabel : `${publishedLabel} · ${readTimeMinutes(entry.body ?? '')} min read`;
+const sourceCard = data.sourceUrl && {
+  label: sourceLabelFor(kind),
+  name: sourceNameFor(data.sourceUrl, data.sourceName),
+  url: data.sourceUrl,
+};
+const cards = [...(sourceCard ? [sourceCard] : []), ...data.links];
 const canonicalUrl = canonicalSourceFor(kind, data.sourceUrl);
 
 const path = entryPath(kind, entry.id);
@@ -63,14 +69,18 @@ const structuredData = [
       <h1>{data.title}</h1>
       <p class="summary">{data.summary}</p>
       {
-        data.sourceUrl && (
-          <a class="source-card" href={data.sourceUrl} target="_blank" rel="noopener">
-            <span class="source-text">
-              <span class="source-label">{sourceLabelFor(kind)}</span>
-              <span class="source-name">{sourceNameFor(data.sourceUrl, data.sourceName)}</span>
-            </span>
-            <span class="source-arrow">↗</span>
-          </a>
+        cards.length > 0 && (
+          <div class="source-cards">
+            {cards.map((card) => (
+              <a class="source-card" href={card.url} target="_blank" rel="noopener">
+                <span class="source-text">
+                  <span class="source-label">{card.label}</span>
+                  <span class="source-name">{card.name}</span>
+                </span>
+                <span class="source-arrow">↗</span>
+              </a>
+            ))}
+          </div>
         )
       }
       <div class="prose">
@@ -131,12 +141,19 @@ const structuredData = [
     color: var(--subtle);
   }
 
+  .source-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 34px;
+  }
+
   .source-card {
     display: flex;
+    flex: 1 1 200px;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    margin: 0 0 34px;
     padding: 13px 16px;
     border: 1px solid transparent;
     border-radius: 14px;

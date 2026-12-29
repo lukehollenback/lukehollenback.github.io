@@ -263,6 +263,24 @@ describe('writing', () => {
     expect(page('writing').querySelector('[data-more-projects]')).toBeNull();
   });
 
+  test('a project row shows at most two thumbnails from its body, hidden from assistive tech (W14)', () => {
+    const thumbnails = page('projects').querySelectorAll('[data-entry] img');
+    expect(page('projects/fixture-project').querySelectorAll('.prose img')).toHaveLength(3);
+    expect(thumbnails.map((image) => [image.getAttribute('alt'), image.getAttribute('width'), image.getAttribute('height')])).toEqual([
+      ['', '128', '80'],
+      ['', '128', '80'],
+    ]);
+    expect(thumbnails.every((image) => existsSync(join(siteDir, image.getAttribute('src')!)))).toBe(true);
+  });
+
+  test('extra links are cards after the source card, and are in the Markdown copy (W15)', () => {
+    const cards = page('projects/fixture-project').querySelectorAll('.source-card');
+    expect(cards.map((card) => card.getAttribute('href'))).toEqual(['https://github.com/example/fixture-project', 'https://apps.example.com/fixture']);
+    expect(cards[1].text).toContain('Get the app');
+    expect(cards[1].text).toContain('Fixture Store');
+    expect(siteFile('projects/fixture-project.md')).toContain('Get the app: [Fixture Store](https://apps.example.com/fixture)');
+  });
+
   test('an old project URL redirects to its new home and stays out of the sitemap (W11)', () => {
     const redirect = siteFile('writing/fixture-project.html');
     expect(redirect).toMatch(/http-equiv="refresh" content="0;url=\/projects\/fixture-project"/);

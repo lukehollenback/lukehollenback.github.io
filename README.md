@@ -30,6 +30,10 @@ summary: One or two sentences. Shown on the index, under the title, and as the m
 tags: [engineering, platforms]
 sourceUrl: https://example.com/original   # optional → source card (see below)
 sourceName: Example Blog                  # optional → defaults to the host of sourceUrl
+links:                                    # optional → more cards beside the source card
+  - label: Source code
+    name: GitHub
+    url: https://github.com/you/thing
 draft: true                               # optional → visible in dev, never built
 unlisted: true                            # optional → page stays live, but the index skips it
 ---
@@ -54,8 +58,8 @@ the entry is in:
 ### Projects
 
 Keep every project the same shape: one-line `summary`, `sourceUrl` + `sourceName` for its primary
-home, an optional body that does not repeat the summary, screenshots, then any secondary links on a
-closing line.
+home, `links` for anywhere else it lives, an optional body that does not repeat the summary, then
+screenshots. The first two images in the body become the thumbnails on the index.
 
 The index is a selection. To retire a project, set `unlisted: true` instead of deleting it, so its
 URL keeps working. The index closes with a link to GitHub for everything else.
